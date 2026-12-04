@@ -13,7 +13,7 @@ export function useAudioPlayer() {
       audioRef.current.currentTime = 0;
       audioRef.current = null;
     }
-    if ('speechSynthesis' in window) {
+    if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
       window.speechSynthesis.cancel();
     }
     setIsPlaying(false);
@@ -25,7 +25,9 @@ export function useAudioPlayer() {
       return;
     }
     try {
-      window.speechSynthesis.cancel();
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+      }
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
       utterance.rate = 0.95;
