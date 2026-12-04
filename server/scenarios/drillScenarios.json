@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "allowedWarningTags": [
     "URGENCY",
     "FAKE_AUTHORITY",
@@ -8,6 +8,32 @@
     "STAY_ON_LINE",
     "UNEXPECTED_FEE"
   ],
+  "warningTagPhrases": {
+    "URGENCY": {
+      "en": "artificial rush and false time pressure",
+      "hi": "जल्दी करने का झूठा दबाव और तुरंत फैसला लेने की बात"
+    },
+    "FAKE_AUTHORITY": {
+      "en": "people pretending to be police or bank officials",
+      "hi": "पुलिस या बैंक अधिकारी बनकर डराने वाले लोग"
+    },
+    "THREAT": {
+      "en": "scare tactics and threats of arrest or account loss",
+      "hi": "गिरफ्तारी या खाता बंद करने की धमकी"
+    },
+    "SECRECY": {
+      "en": "telling you to hide the call from your family",
+      "hi": "परिवार से बात छुपाने को कहना"
+    },
+    "STAY_ON_LINE": {
+      "en": "stopping you from hanging up to check with family",
+      "hi": "फोन न काटने और लाइन पर बने रहने का दबाव"
+    },
+    "UNEXPECTED_FEE": {
+      "en": "asking for an unexpected fee to release a parcel or account",
+      "hi": "पार्सल या खाते के नाम पर अचानक पैसे या फीस माँगना"
+    }
+  },
   "scenarios": [
     {
       "id": "FAKE_KYC",
