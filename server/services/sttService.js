@@ -142,3 +142,28 @@ export async function transcribeAudio(buffer, mimeType = 'audio/webm') {
     provider: null,
   };
 }
+
+/**
+ * Shared multipart voice-or-fallback resolver used across voice routes.
+ */
+export async function resolveSpokenInput(req) {
+  const fallbackTranscript = (req.body?.transcriptFallback || '').trim();
+  const audioMimeType = req.body?.audioMimeType || req.file?.mimetype || req.files?.audio?.[0]?.mimetype || 'audio/webm';
+  const audioBuffer = req.file?.buffer || req.files?.audio?.[0]?.buffer || null;
+
+  if (audioBuffer?.length) {
+    const stt = await transcribeAudio(audioBuffer, audioMimeType);
+    if (stt.ok && stt.transcript) {
+      return { ok: true, transcript: stt.transcript, sttSource: stt.provider, language: stt.language };
+    }
+    if (!fallbackTranscript) {
+      return { ok: false, needClientStt: true, reason: stt.reason || 'STT_FAILED' };
+    }
+  }
+
+  if (fallbackTranscript) {
+    return { ok: true, transcript: fallbackTranscript, sttSource: 'client_fallback', language: null };
+  }
+
+  return { ok: false, needClientStt: false, reason: 'NO_SPEECH_INPUT', transcript: '' };
+}
