@@ -1,0 +1,58 @@
+{
+  "en": {
+    "appName": "Chaowkidar",
+    "tapToStart": "Tap Here to Start",
+    "tapSubtitle": "Turns on voice assistance",
+    "chooseLanguage": "Choose Language",
+    "modeHeading": "How can I help you?",
+    "changeLanguage": "हिंदी / English",
+    "back": "Back",
+    "replay": "REPLAY",
+    "modes": {
+      "A": {
+        "title": "Is This a Scam?",
+        "subtitle": "Check a call, message, or screenshot"
+      },
+      "B": {
+        "title": "I've Just Been Scammed",
+        "subtitle": "Get urgent help & 1930 report summary"
+      },
+      "C": {
+        "title": "Scam Drill",
+        "subtitle": "Practice handling fake calls safely"
+      }
+    },
+    "practiceBanner": "Practice Drill",
+    "baselineNotice": "Voice pipeline connects in Phase 3.",
+    "serverOnline": "Backend Connected",
+    "serverOffline": "Backend Offline"
+  },
+  "hi": {
+    "appName": "चौकीदार",
+    "tapToStart": "शुरू करने के लिए दबाएं",
+    "tapSubtitle": "आवाज़ सहायता चालू होगी",
+    "chooseLanguage": "भाषा चुनें",
+    "modeHeading": "मैं आपकी कैसे मदद करूँ?",
+    "changeLanguage": "हिंदी / English",
+    "back": "वापस",
+    "replay": "फिर सुनें",
+    "modes": {
+      "A": {
+        "title": "क्या यह धोखाधड़ी है?",
+        "subtitle": "कॉल, मैसेज या स्क्रीनशॉट जांचें"
+      },
+      "B": {
+        "title": "मेरे साथ ठगी हो गई है",
+        "subtitle": "तुरंत मदद और 1930 रिपोर्ट सारांश"
+      },
+      "C": {
+        "title": "अभ्यास कॉल",
+        "subtitle": "नकली कॉल से बचने का अभ्यास करें"
+      }
+    },
+    "practiceBanner": "अभ्यास कॉल",
+    "baselineNotice": "आवाज़ पाइपलाइन अगले चरण में जुड़ेगी।",
+    "serverOnline": "सर्वर जुड़ा है",
+    "serverOffline": "सर्वर बंद है"
+  }
+}

@@ -1,0 +1,22 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies & builds
+node_modules/
+client/dist/
+dist/
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# CodeGraph
+codegraph/
+.codegraph/
+
+# Implementation documentation
+IMPLEMENTATION_PLAN.md

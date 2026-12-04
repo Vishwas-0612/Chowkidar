@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    font-size: 20px;
+    line-height: 1.45;
+  }
+
+  button,
+  a {
+    min-height: 56px;
+  }
+}

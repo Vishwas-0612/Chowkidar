@@ -1,0 +1,112 @@
+{
+  "version": "1.0.0",
+  "allowedWarningTags": [
+    "URGENCY",
+    "FAKE_AUTHORITY",
+    "THREAT",
+    "SECRECY",
+    "STAY_ON_LINE",
+    "UNEXPECTED_FEE"
+  ],
+  "scenarios": [
+    {
+      "id": "FAKE_KYC",
+      "title": {
+        "en": "Bank KYC Block Call",
+        "hi": "बैंक केवाईसी कॉल"
+      },
+      "turns": [
+        {
+          "turnIndex": 0,
+          "warningTag": "FAKE_AUTHORITY",
+          "text": {
+            "en": "Hello, I am calling from your bank head office about your KYC.",
+            "hi": "नमस्ते, मैं आपके बैंक के मुख्य कार्यालय से केवाईसी के लिए बोल रहा हूँ।"
+          }
+        },
+        {
+          "turnIndex": 1,
+          "warningTag": "URGENCY",
+          "text": {
+            "en": "Your account will stop working in thirty minutes unless we update your details now.",
+            "hi": "अगर अभी अपडेट नहीं हुआ तो तीस मिनट में आपका खाता बंद हो जाएगा।"
+          }
+        },
+        {
+          "turnIndex": 2,
+          "warningTag": "STAY_ON_LINE",
+          "text": {
+            "en": "Do not cut this call. Stay on the line while I verify your name.",
+            "hi": "फोन मत काटिए। जब तक मैं आपका नाम जांचूँ, लाइन पर बने रहिए।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "COURIER_CUSTOMS",
+      "title": {
+        "en": "Fake Courier Parcel Fee",
+        "hi": "नकली कूरियर पार्सल कॉल"
+      },
+      "turns": [
+        {
+          "turnIndex": 0,
+          "warningTag": "FAKE_AUTHORITY",
+          "text": {
+            "en": "This is Customs Courier Desk. A parcel in your name is held at the airport.",
+            "hi": "मैं कस्टम्स कूरियर से बोल रहा हूँ। आपके नाम का एक पार्सल एयरपोर्ट पर रुका है।"
+          }
+        },
+        {
+          "turnIndex": 1,
+          "warningTag": "UNEXPECTED_FEE",
+          "text": {
+            "en": "You must clear a small parcel release fee today to avoid police trouble.",
+            "hi": "पुलिस की परेशानी से बचने के लिए आज ही पार्सल छुड़ाने का छोटा शुल्क भरना होगा।"
+          }
+        },
+        {
+          "turnIndex": 2,
+          "warningTag": "SECRECY",
+          "text": {
+            "en": "Keep this matter private and do not discuss this call with your family.",
+            "hi": "यह बात गुप्त रखें और घर में किसी को इस कॉल के बारे में न बताएं।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "DIGITAL_ARREST",
+      "title": {
+        "en": "Fake Police Video Call",
+        "hi": "नकली पुलिस डिजिटल अरेस्ट"
+      },
+      "turns": [
+        {
+          "turnIndex": 0,
+          "warningTag": "FAKE_AUTHORITY",
+          "text": {
+            "en": "This is Crime Branch Inspector Sharma. Your ID was used in a serious case.",
+            "hi": "मैं क्राइम ब्रांच से इंस्पेक्टर शर्मा बोल रहा हूँ। आपकी आईडी एक बड़े मामले में मिली है।"
+          }
+        },
+        {
+          "turnIndex": 1,
+          "warningTag": "THREAT",
+          "text": {
+            "en": "An arrest warrant is ready unless you cooperate with our check immediately.",
+            "hi": "अगर आप अभी जांच में साथ नहीं देंगे तो गिरफ्तारी वारंट निकल जाएगा।"
+          }
+        },
+        {
+          "turnIndex": 2,
+          "warningTag": "STAY_ON_LINE",
+          "text": {
+            "en": "You are under digital check. Stay on this call and tell nobody.",
+            "hi": "आप डिजिटल जांच में हैं। कॉल पर बने रहें और किसी को न बताएं।"
+          }
+        }
+      ]
+    }
+  ]
+}
