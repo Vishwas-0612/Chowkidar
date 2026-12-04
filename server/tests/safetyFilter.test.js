@@ -28,6 +28,7 @@ test('Devanagari & Hinglish: blocks imperative requests and allows protective wa
 
   assert.equal(filterOutputText('apna pin batao jaldi').allowed, false);
   assert.equal(filterOutputText('OTP kabhi mat batana').allowed, true);
+  assert.equal(filterOutputText('Kabhi bhi kisi ko OTP na batayein.').allowed, true);
   assert.equal(filterOutputText('screen share karo phone par').allowed, false);
 });
 
