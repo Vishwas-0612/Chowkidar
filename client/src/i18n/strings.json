@@ -8,6 +8,9 @@
     "changeLanguage": "हिंदी / English",
     "back": "Back",
     "replay": "REPLAY",
+    "voicePingBtn": "Test Mic (Hello)",
+    "voicePingRecording": "Listening... Tap to Stop",
+    "voicePingSuccess": "Voice check passed!",
     "modes": {
       "A": {
         "title": "Is This a Scam?",
@@ -22,7 +25,14 @@
         "subtitle": "Practice handling fake calls safely"
       }
     },
+    "call1930": "Call 1930 Now",
+    "confirmYes": "YES",
+    "confirmReenter": "RE-ENTER",
+    "readAloud": "Read Aloud",
+    "shareWhatsapp": "Share on WhatsApp",
+    "uploadScreenshot": "Upload Screenshot",
     "practiceBanner": "Practice Drill",
+    "helpTitle": "Safe Guidance",
     "baselineNotice": "Voice pipeline connects in Phase 3.",
     "serverOnline": "Backend Connected",
     "serverOffline": "Backend Offline"
@@ -36,6 +46,9 @@
     "changeLanguage": "हिंदी / English",
     "back": "वापस",
     "replay": "फिर सुनें",
+    "voicePingBtn": "माइक जांचें (नमस्ते)",
+    "voicePingRecording": "सुन रहा हूँ... रोकने के लिए दबाएं",
+    "voicePingSuccess": "आवाज़ जांच सफल!",
     "modes": {
       "A": {
         "title": "क्या यह धोखाधड़ी है?",
@@ -50,7 +63,14 @@
         "subtitle": "नकली कॉल से बचने का अभ्यास करें"
       }
     },
+    "call1930": "अभी 1930 पर कॉल करें",
+    "confirmYes": "हाँ, सही है",
+    "confirmReenter": "फिर से बताएं",
+    "readAloud": "पढ़कर सुनाएं",
+    "shareWhatsapp": "व्हाट्सएप पर भेजें",
+    "uploadScreenshot": "स्क्रीनशॉट चुनें",
     "practiceBanner": "अभ्यास कॉल",
+    "helpTitle": "सुरक्षित सलाह",
     "baselineNotice": "आवाज़ पाइपलाइन अगले चरण में जुड़ेगी।",
     "serverOnline": "सर्वर जुड़ा है",
     "serverOffline": "सर्वर बंद है"
