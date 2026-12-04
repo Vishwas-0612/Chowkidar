@@ -1,22 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import strings from './i18n/strings.json';
+import StartGate from './components/StartGate.jsx';
+import { checkHealth, detectSupportedAudioMime, sendVoicePing } from './services/api.js';
 
-function unlockBrowserAudio() {
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (AudioCtx) {
-      const ctx = new AudioCtx();
-      if (ctx.state === 'suspended') {
-        ctx.resume().catch(() => {});
-      }
-      const buffer = ctx.createBuffer(1, 1, 22050);
-      const source = ctx.createBufferSource();
-      source.buffer = buffer;
-      source.connect(ctx.destination);
-      source.start(0);
-    }
-  } catch {
-    // Best-effort audio unlock on first gesture
+function playReplyAudio({ audioBase64, audioMimeType, spokenText, lang }) {
+  if (audioBase64) {
+    const audio = new Audio(`data:${audioMimeType || 'audio/mpeg'};base64,${audioBase64}`);
+    audio.play().catch(() => {});
+    return;
+  }
+  if (window.speechSynthesis && spokenText) {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(spokenText);
+    utter.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+    window.speechSynthesis.speak(utter);
   }
 }
 
@@ -25,33 +22,60 @@ export default function App() {
   const [lang, setLang] = useState(null);
   const [activeMode, setActiveMode] = useState(null);
   const [serverOk, setServerOk] = useState(null);
+  const [pingRecording, setPingRecording] = useState(false);
+  const [pingStatus, setPingStatus] = useState('');
+  const recorderRef = useRef(null);
+  const chunksRef = useRef([]);
 
   const t = strings[lang || 'en'];
 
   useEffect(() => {
-    fetch('/api/health')
-      .then((res) => res.json())
+    checkHealth()
       .then((data) => setServerOk(Boolean(data?.ok)))
       .catch(() => setServerOk(false));
   }, []);
 
+  async function handleVoicePingToggle() {
+    if (pingRecording && recorderRef.current) {
+      recorderRef.current.stop();
+      setPingRecording(false);
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mimeType = detectSupportedAudioMime();
+      const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+      chunksRef.current = [];
+
+      recorder.ondataavailable = (ev) => {
+        if (ev.data?.size > 0) chunksRef.current.push(ev.data);
+      };
+
+      recorder.onstop = async () => {
+        stream.getTracks().forEach((track) => track.stop());
+        const actualMime = recorder.mimeType || mimeType || 'audio/webm';
+        const blob = new Blob(chunksRef.current, { type: actualMime });
+        try {
+          const result = await sendVoicePing({ audioBlob: blob, audioMimeType: actualMime, lang: lang || 'en' });
+          setPingStatus(`${t.voicePingSuccess} (${result.sttSource || result.status})`);
+          playReplyAudio({ ...result, lang: lang || 'en' });
+        } catch (err) {
+          setPingStatus(err.message);
+        }
+      };
+
+      recorderRef.current = recorder;
+      recorder.start();
+      setPingStatus('');
+      setPingRecording(true);
+    } catch (err) {
+      setPingStatus(err?.message || 'Mic permission needed');
+    }
+  }
+
   if (!audioUnlocked) {
-    return (
-      <main className="min-h-screen flex flex-col items-center justify-center p-6 bg-slate-950 text-white">
-        <button
-          type="button"
-          onClick={() => {
-            unlockBrowserAudio();
-            setAudioUnlocked(true);
-          }}
-          className="w-full max-w-md min-h-[220px] rounded-3xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 font-bold text-3xl p-8 shadow-2xl flex flex-col items-center justify-center gap-4 transition"
-        >
-          <span className="text-5xl" aria-hidden="true">🔊</span>
-          <span>{strings.en.tapToStart}</span>
-          <span className="text-xl font-semibold">{strings.hi.tapToStart}</span>
-        </button>
-      </main>
-    );
+    return <StartGate onUnlock={() => setAudioUnlocked(true)} />;
   }
 
   if (!lang) {
@@ -109,6 +133,14 @@ export default function App() {
           >
             🎤
           </button>
+          {activeMode === 'B' && (
+            <a
+              href="tel:1930"
+              className="w-full min-h-[64px] rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-2xl flex items-center justify-center gap-3 shadow-lg"
+            >
+              📞 {t.call1930}
+            </a>
+          )}
           <p className="text-slate-400 text-base">{t.baselineNotice}</p>
         </section>
 
@@ -123,7 +155,7 @@ export default function App() {
   }
 
   return (
-    <main className="min-h-screen flex flex-col p-6 bg-slate-950 text-white max-w-lg mx-auto gap-6">
+    <main className="min-h-screen flex flex-col p-6 bg-slate-950 text-white max-w-lg mx-auto gap-5">
       <header className="flex items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-extrabold">{t.appName}</h1>
@@ -142,11 +174,11 @@ export default function App() {
 
       <h2 className="text-2xl font-bold">{t.modeHeading}</h2>
 
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-4">
         <button
           type="button"
           onClick={() => setActiveMode('A')}
-          className="w-full min-h-[108px] rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 p-5 text-left shadow-lg flex items-center gap-4"
+          className="w-full min-h-[104px] rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 p-5 text-left shadow-lg flex items-center gap-4"
         >
           <span className="text-4xl" aria-hidden="true">🛡️</span>
           <span>
@@ -158,7 +190,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => setActiveMode('B')}
-          className="w-full min-h-[108px] rounded-2xl bg-rose-500 hover:bg-rose-400 text-white p-5 text-left shadow-lg flex items-center gap-4"
+          className="w-full min-h-[104px] rounded-2xl bg-rose-500 hover:bg-rose-400 text-white p-5 text-left shadow-lg flex items-center gap-4"
         >
           <span className="text-4xl" aria-hidden="true">🚨</span>
           <span>
@@ -170,7 +202,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => setActiveMode('C')}
-          className="w-full min-h-[108px] rounded-2xl bg-sky-400 hover:bg-sky-300 text-slate-950 p-5 text-left shadow-lg flex items-center gap-4"
+          className="w-full min-h-[104px] rounded-2xl bg-sky-400 hover:bg-sky-300 text-slate-950 p-5 text-left shadow-lg flex items-center gap-4"
         >
           <span className="text-4xl" aria-hidden="true">🎧</span>
           <span>
@@ -178,6 +210,19 @@ export default function App() {
             <span className="block text-base font-medium">{t.modes.C.subtitle}</span>
           </span>
         </button>
+      </div>
+
+      <div className="mt-2 pt-4 border-t border-slate-800 flex flex-col gap-2">
+        <button
+          type="button"
+          onClick={handleVoicePingToggle}
+          className={`w-full min-h-[56px] rounded-xl font-bold text-lg ${
+            pingRecording ? 'bg-rose-600 text-white' : 'bg-slate-800 hover:bg-slate-700 text-emerald-300'
+          }`}
+        >
+          🎙️ {pingRecording ? t.voicePingRecording : t.voicePingBtn}
+        </button>
+        {pingStatus && <p className="text-sm text-center text-emerald-300">{pingStatus}</p>}
       </div>
     </main>
   );

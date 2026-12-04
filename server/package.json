@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "node --watch index.js",
     "start": "node index.js",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "gen:audio": "node scripts/generateStaticAudio.js",
+    "eval:live": "node tests/evalVerdicts.js"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",

@@ -9,7 +9,9 @@
     "dev:client": "npm run dev --prefix client",
     "build": "npm run build --prefix client",
     "start": "npm start --prefix server",
-    "test": "npm test --prefix server"
+    "test": "npm test --prefix server",
+    "gen:audio": "npm run gen:audio --prefix server",
+    "eval:live": "npm run eval:live --prefix server"
   },
   "engines": {
     "node": ">=20.0.0"
