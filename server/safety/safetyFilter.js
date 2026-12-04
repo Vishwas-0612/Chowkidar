@@ -39,7 +39,7 @@ const DRILL_FORBIDDEN_PATTERNS = [
   /(ओटीपी|पिन|पासवर्ड|सीवीवी|खाता नंबर|कार्ड नंबर|एनीडेस्क|स्क्रीन शेयर|ऐप डाउनलोड|पैसे भेजो|पैसे ट्रांसफर)/,
 ];
 
-const URL_REGEX = /(?:https?:\/\/|www\.)[^\s]+|\b[a-z0-9-]+\.(?:com|in|org|net|xyz|top|tk|click|info|buzz|vip|co)\b/gi;
+const URL_REGEX = /(?:https?:\/\/|www\.)[^\s]+|\b(?:[a-z0-9-]+\.)+(?:com|in|org|net|xyz|top|tk|click|info|buzz|vip|co)\b/gi;
 const PHONE_CANDIDATE_REGEX = /(?:\+?\d[\d\s-]{4,18}\d)/g;
 
 function normalizeText(text) {
@@ -76,7 +76,12 @@ function checkPhoneAndUrlAllowlist(text, { allowedPhoneNumbers = [] } = {}) {
 
   const urlMatches = text.match(URL_REGEX) || [];
   for (const match of urlMatches) {
-    const cleaned = match.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0];
+    const cleaned = match
+      .toLowerCase()
+      .replace(/^https?:\/\//, '')
+      .replace(/^www\./, '')
+      .split('/')[0]
+      .replace(/[.,;:!?)]+$/, '');
     if (cleaned !== 'cybercrime.gov.in') {
       return 'UNALLOWLISTED_URL';
     }

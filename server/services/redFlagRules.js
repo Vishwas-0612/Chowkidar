@@ -8,7 +8,7 @@ const SIGNAL_RULES = [
 
 const SHORTENER_DOMAINS = new Set(['bit.ly', 'tinyurl.com', 't.co', 'rb.gy', 'is.gd', 'cutt.ly', 'ow.ly']);
 const ODD_TLDS = new Set(['.xyz', '.top', '.click', '.tk', '.vip', '.buzz', '.loan', '.work']);
-const URL_CANDIDATE_RE = /(?:https?:\/\/|www\.)[^\s]+|\b[a-z0-9-]+\.[a-z]{2,}(?:\/[^\s]*)?/gi;
+const URL_CANDIDATE_RE = /(?:https?:\/\/|www\.)[^\s]+|\b(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s]*)?/gi;
 
 /**
  * Pure heuristic URL analyzer. NEVER performs network requests or DNS lookups.
