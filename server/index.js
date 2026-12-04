@@ -6,6 +6,7 @@ import { config } from './config.js';
 import { createHealthRouter, createVoicePingRouter } from './routes/health.js';
 
 const app = express();
+app.set('trust proxy', 1);
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 8 * 1024 * 1024 },
