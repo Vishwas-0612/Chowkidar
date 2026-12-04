@@ -30,7 +30,7 @@ async function transcribeWithSarvam(buffer, mimeType) {
     const form = new FormData();
     const ext = mimeToExt(mimeType);
     form.append('file', new Blob([buffer], { type: mimeType || 'audio/webm' }), `audio.${ext}`);
-    form.append('model', 'saaras:v3');
+    form.append('model', config.sarvamSttModel);
     form.append('mode', 'transcribe');
     form.append('language_code', 'unknown');
 

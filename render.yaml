@@ -17,10 +17,12 @@ services:
         value: gemini-3.1-flash-lite
       - key: SARVAM_API_KEY
         sync: false
+      - key: SARVAM_STT_MODEL
+        value: saaras:v3
       - key: SARVAM_TTS_MODEL
-        value: bulbul:v4
+        value: bulbul:v4-flash
       - key: SARVAM_SPEAKER
-        value: anushka
+        value: aayan_hi_conversational
       - key: ELEVENLABS_API_KEY
         sync: false
       - key: ELEVENLABS_VOICE_HI
