@@ -68,7 +68,7 @@ export default function ModeAScreen({ lang, t, onBack, audioPlayer }) {
     const file = event.target.files?.[0];
     if (!file) return;
     if (file.size > MAX_IMAGE_BYTES) {
-      setErrorMsg('Image must be 5 MB or smaller.');
+      setErrorMsg(t.modeA.imageTooLarge);
       return;
     }
     setErrorMsg(null);
@@ -176,7 +176,7 @@ export default function ModeAScreen({ lang, t, onBack, audioPlayer }) {
                       setSelectedImage(null);
                       if (fileInputRef.current) fileInputRef.current.value = '';
                     }}
-                    className="min-h-[44px] px-3 rounded-lg bg-slate-800 text-sm font-bold"
+                    className="min-h-[56px] px-4 rounded-lg bg-slate-800 hover:bg-slate-700 text-base font-bold"
                   >
                     {t.modeA.clearScreenshot}
                   </button>
