@@ -4,13 +4,26 @@
     "tapToStart": "Tap Here to Start",
     "tapSubtitle": "Turns on voice assistance",
     "chooseLanguage": "Choose Language",
+    "hindiLabel": "हिंदी (Hindi)",
+    "englishLabel": "English",
     "modeHeading": "How can I help you?",
     "changeLanguage": "हिंदी / English",
     "back": "Back",
     "replay": "REPLAY",
-    "voicePingBtn": "Test Mic (Hello)",
-    "voicePingRecording": "Listening... Tap to Stop",
-    "voicePingSuccess": "Voice check passed!",
+    "serverOnline": "Backend Connected",
+    "serverOffline": "Backend Offline",
+    "mockModeBadge": "Mock Mode",
+    "voicePingLabel": "Test Mic Ping",
+    "voicePingRunning": "Listening... Say hello",
+    "voicePingSuccess": "Heard",
+    "voicePingError": "Mic check failed. Try again.",
+    "micTapToSpeak": "Tap to Speak",
+    "micListening": "Listening... Tap to Stop",
+    "micProcessing": "Checking...",
+    "needClientStt": "Could not hear clearly. Please tap the mic and speak again.",
+    "skip": "Skip",
+    "tryAgain": "Check Another",
+    "startOver": "Start Over",
     "modes": {
       "A": {
         "title": "Is This a Scam?",
@@ -25,30 +38,79 @@
         "subtitle": "Practice handling fake calls safely"
       }
     },
-    "call1930": "Call 1930 Now",
-    "confirmYes": "YES",
-    "confirmReenter": "RE-ENTER",
-    "readAloud": "Read Aloud",
-    "shareWhatsapp": "Share on WhatsApp",
-    "uploadScreenshot": "Upload Screenshot",
-    "practiceBanner": "Practice Drill",
-    "helpTitle": "Safe Guidance",
-    "baselineNotice": "Voice pipeline connects in Phase 3.",
-    "serverOnline": "Backend Connected",
-    "serverOffline": "Backend Offline"
+    "modeA": {
+      "prompt": "Tell me about the call or message, or upload a screenshot.",
+      "uploadScreenshot": "Upload Screenshot",
+      "screenshotSelected": "Screenshot ready",
+      "clearScreenshot": "Remove",
+      "questionProgress": "Question",
+      "of": "of",
+      "reasonLabel": "Why:",
+      "nextStepLabel": "What to do:",
+      "verdicts": {
+        "SCAM": "LIKELY SCAM",
+        "LOOKS_SAFE": "LOOKS SAFE",
+        "NOT_SURE": "NOT SURE — BE CAREFUL",
+        "HELP": "OFFICIAL BANK HELP"
+      }
+    },
+    "modeB": {
+      "call1930": "Call 1930 Now",
+      "slotProgress": "Step",
+      "of": "of",
+      "confirmPhoneTitle": "Is this the caller's number?",
+      "confirmYes": "YES",
+      "confirmReenter": "RE-ENTER",
+      "summaryTitle": "1930 Report Summary",
+      "readAloud": "Read Aloud",
+      "shareWhatsapp": "Share on WhatsApp",
+      "urgentPrompt": "Stay calm. Do not share any OTP or PIN. Tell me what happened."
+    },
+    "modeC": {
+      "practiceBanner": "Practice Drill",
+      "chooseScenario": "Choose a practice call:",
+      "turnLabel": "Turn",
+      "of": "of",
+      "debriefTitle": "Drill Complete",
+      "resistedLabel": "Good job refusing:",
+      "watchOutLabel": "Watch out for:",
+      "outcomes": {
+        "PASSED": "Well Done!",
+        "PASSED_WITH_CAUTION": "Good Finish — Stay Alert",
+        "NEEDS_PRACTICE": "Let's Practice Again"
+      },
+      "scenarios": {
+        "FAKE_KYC": "Bank KYC Block Call",
+        "COURIER_CUSTOMS": "Fake Courier Parcel Fee",
+        "DIGITAL_ARREST": "Fake Police Video Call"
+      }
+    }
   },
   "hi": {
     "appName": "चौकीदार",
     "tapToStart": "शुरू करने के लिए दबाएं",
     "tapSubtitle": "आवाज़ सहायता चालू होगी",
     "chooseLanguage": "भाषा चुनें",
+    "hindiLabel": "हिंदी (Hindi)",
+    "englishLabel": "English",
     "modeHeading": "मैं आपकी कैसे मदद करूँ?",
     "changeLanguage": "हिंदी / English",
     "back": "वापस",
     "replay": "फिर सुनें",
-    "voicePingBtn": "माइक जांचें (नमस्ते)",
-    "voicePingRecording": "सुन रहा हूँ... रोकने के लिए दबाएं",
-    "voicePingSuccess": "आवाज़ जांच सफल!",
+    "serverOnline": "सर्वर जुड़ा है",
+    "serverOffline": "सर्वर बंद है",
+    "mockModeBadge": "मॉक मोड",
+    "voicePingLabel": "माइक टेस्ट करें",
+    "voicePingRunning": "सुन रहा हूँ... नमस्ते बोलें",
+    "voicePingSuccess": "सुना गया",
+    "voicePingError": "माइक जांच विफल। फिर से प्रयास करें।",
+    "micTapToSpeak": "बोलने के लिए दबाएं",
+    "micListening": "सुन रहा हूँ... रोकने के लिए दबाएं",
+    "micProcessing": "जांच हो रही है...",
+    "needClientStt": "आवाज़ साफ नहीं सुनाई दी। कृपया माइक दबाकर फिर से बोलें।",
+    "skip": "छोड़ें",
+    "tryAgain": "कुछ और जांचें",
+    "startOver": "फिर से शुरू करें",
     "modes": {
       "A": {
         "title": "क्या यह धोखाधड़ी है?",
@@ -63,16 +125,52 @@
         "subtitle": "नकली कॉल से बचने का अभ्यास करें"
       }
     },
-    "call1930": "अभी 1930 पर कॉल करें",
-    "confirmYes": "हाँ, सही है",
-    "confirmReenter": "फिर से बताएं",
-    "readAloud": "पढ़कर सुनाएं",
-    "shareWhatsapp": "व्हाट्सएप पर भेजें",
-    "uploadScreenshot": "स्क्रीनशॉट चुनें",
-    "practiceBanner": "अभ्यास कॉल",
-    "helpTitle": "सुरक्षित सलाह",
-    "baselineNotice": "आवाज़ पाइपलाइन अगले चरण में जुड़ेगी।",
-    "serverOnline": "सर्वर जुड़ा है",
-    "serverOffline": "सर्वर बंद है"
+    "modeA": {
+      "prompt": "कॉल या मैसेज के बारे में बताएं, या स्क्रीनशॉट अपलोड करें।",
+      "uploadScreenshot": "स्क्रीनशॉट चुनें",
+      "screenshotSelected": "स्क्रीनशॉट तैयार है",
+      "clearScreenshot": "हटाएं",
+      "questionProgress": "सवाल",
+      "of": "में से",
+      "reasonLabel": "कारण:",
+      "nextStepLabel": "अब क्या करें:",
+      "verdicts": {
+        "SCAM": "धोखाधड़ी की संभावना",
+        "LOOKS_SAFE": "सुरक्षित दिखता है",
+        "NOT_SURE": "पक्का नहीं — सावधान रहें",
+        "HELP": "आधिकारिक बैंक मदद"
+      }
+    },
+    "modeB": {
+      "call1930": "अभी 1930 पर कॉल करें",
+      "slotProgress": "कदम",
+      "of": "में से",
+      "confirmPhoneTitle": "क्या यह ठग का नंबर है?",
+      "confirmYes": "हाँ, सही है",
+      "confirmReenter": "फिर से बताएं",
+      "summaryTitle": "1930 रिपोर्ट सारांश",
+      "readAloud": "सुनें",
+      "shareWhatsapp": "WhatsApp पर भेजें",
+      "urgentPrompt": "शांत रहें। कोई ओटीपी या पिन न बताएं। बताएं क्या हुआ।"
+    },
+    "modeC": {
+      "practiceBanner": "अभ्यास कॉल",
+      "chooseScenario": "अभ्यास के लिए कॉल चुनें:",
+      "turnLabel": "राउंड",
+      "of": "में से",
+      "debriefTitle": "अभ्यास पूरा हुआ",
+      "resistedLabel": "आपने सही मना किया:",
+      "watchOutLabel": "इस बात से सावधान रहें:",
+      "outcomes": {
+        "PASSED": "बहुत बढ़िया!",
+        "PASSED_WITH_CAUTION": "अच्छा अंत — पर सावधान रहें",
+        "NEEDS_PRACTICE": "एक बार और अभ्यास करें"
+      },
+      "scenarios": {
+        "FAKE_KYC": "बैंक केवाईसी कॉल",
+        "COURIER_CUSTOMS": "नकली कूरियर पार्सल कॉल",
+        "DIGITAL_ARREST": "नकली पुलिस डिजिटल अरेस्ट"
+      }
+    }
   }
 }
