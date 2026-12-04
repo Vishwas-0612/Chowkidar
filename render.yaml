@@ -13,9 +13,17 @@ services:
         sync: false
       - key: GEMINI_MODEL
         value: gemini-3.5-flash
+      - key: GEMINI_FALLBACK_MODEL
+        value: gemini-3.1-flash-lite
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: SARVAM_TTS_MODEL
+        value: bulbul:v4
+      - key: SARVAM_SPEAKER
+        value: anushka
       - key: ELEVENLABS_API_KEY
         sync: false
-      - key: ELEVENLABS_VOICE_EN
-        sync: false
       - key: ELEVENLABS_VOICE_HI
+        sync: false
+      - key: ELEVENLABS_VOICE_EN
         sync: false

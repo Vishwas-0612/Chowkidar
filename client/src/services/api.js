@@ -27,7 +27,10 @@ export async function sendVoicePing({ audioBlob, audioMimeType, lang, transcript
   if (USE_MOCK) {
     return {
       transcript: transcriptFallback || 'hello',
-      spokenText: lang === 'hi' ? 'नमस्ते, आवाज़ बिल्कुल साफ आ रही है।' : 'Hello! Your microphone and speaker are working.',
+      spokenText:
+        lang === 'hi'
+          ? 'नमस्ते, आवाज़ बिल्कुल साफ आ रही है।'
+          : 'Hello! Your microphone and speaker are working.',
       audioBase64: null,
       ttsFallback: true,
     };
