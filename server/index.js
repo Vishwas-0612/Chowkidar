@@ -39,10 +39,24 @@ app.post('/api/mode-c/turn', upload.single('audio'), modeC.turnHandler);
 
 // Serve built React PWA (single unified service)
 if (fs.existsSync(config.clientDistDir)) {
-  app.use(express.static(config.clientDistDir));
+  app.use(
+    express.static(config.clientDistDir, {
+      setHeaders: (res, filePath) => {
+        if (filePath.endsWith('index.html') || filePath.endsWith('sw.js')) {
+          res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+        }
+      },
+    }),
+  );
+
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api/')) return next();
-    res.sendFile(path.join(config.clientDistDir, 'index.html'));
+    // Never return index.html for missing JS/CSS/audio assets (prevents strict MIME errors)
+    if (path.extname(req.path)) {
+      return res.status(404).end();
+    }
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    return res.sendFile(path.join(config.clientDistDir, 'index.html'));
   });
 }
 
