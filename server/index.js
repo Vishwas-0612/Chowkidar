@@ -4,9 +4,13 @@ import express from 'express';
 import multer from 'multer';
 import { config } from './config.js';
 import { createHealthRouter, createVoicePingRouter } from './routes/health.js';
+import { createModeATurnHandler } from './routes/modeA.js';
+import { createModeBTurnHandler } from './routes/modeB.js';
+import { createModeCHandlers } from './routes/modeC.js';
 
 const app = express();
 app.set('trust proxy', 1);
+
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 8 * 1024 * 1024 },
@@ -18,19 +22,20 @@ app.use(express.json({ limit: '2mb' }));
 app.get('/api/health', createHealthRouter());
 app.post('/api/voice-ping', upload.single('audio'), createVoicePingRouter());
 
-// Phase 3 endpoint placeholders
-app.post('/api/mode-a/turn', (req, res) => {
-  res.status(501).json({ error: 'Mode A endpoint scheduled for Phase 3' });
-});
-app.post('/api/mode-b/turn', (req, res) => {
-  res.status(501).json({ error: 'Mode B endpoint scheduled for Phase 3' });
-});
-app.post('/api/mode-c/start', (req, res) => {
-  res.status(501).json({ error: 'Mode C start endpoint scheduled for Phase 3' });
-});
-app.post('/api/mode-c/turn', (req, res) => {
-  res.status(501).json({ error: 'Mode C turn endpoint scheduled for Phase 3' });
-});
+// Phase 3 endpoints: Modes A, B, and C
+app.post(
+  '/api/mode-a/turn',
+  upload.fields([
+    { name: 'audio', maxCount: 1 },
+    { name: 'image', maxCount: 1 },
+  ]),
+  createModeATurnHandler(),
+);
+app.post('/api/mode-b/turn', upload.single('audio'), createModeBTurnHandler());
+
+const modeC = createModeCHandlers();
+app.post('/api/mode-c/start', modeC.startHandler);
+app.post('/api/mode-c/turn', upload.single('audio'), modeC.turnHandler);
 
 // Serve built React PWA (single unified service)
 if (fs.existsSync(config.clientDistDir)) {
