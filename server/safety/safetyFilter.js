@@ -5,8 +5,8 @@ const SAFE_FALLBACKS = {
 
 const NEGATION_PATTERNS = [
   /\b(never|do not|don't|dont|avoid|refuse|stop|no one should|never ever|warning|should not|shouldn't)\b/i,
-  /\b(kabhi mat|kabhi bhi mat|mat|na dein|na karein|nahi|nahin|mana karo|kabhi na)\b/i,
-  /(कभी भी मत|कभी मत|मत|कभी नहीं|नहीं|न दें|न करें|सावधान|मना करें|बचें)/,
+  /\b(kabhi mat|kabhi bhi mat|mat|nahi|nahin|mana karo|kabhi na|na\s+(?:batao|batana|batayein|bataiye|bhejo|bhejna|bhejein|daalo|daalna|daalein|share|dein|dena|do|karo|karna|karein|kholo|kholna|kholein|dabao|dabana|dabaein))\b/i,
+  /(कभी भी मत|कभी मत|मत|कभी नहीं|नहीं|सावधान|मना करें|बचें|न\s*(?:बताएं|बताओ|भेजें|भेजो|डालें|डालो|करें|करो|दें|खोलें|दबाएं|साझा))/,
 ];
 
 const SENSITIVE_REQUEST_PATTERNS = [

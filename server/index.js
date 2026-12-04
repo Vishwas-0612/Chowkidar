@@ -46,6 +46,17 @@ if (fs.existsSync(config.clientDistDir)) {
   });
 }
 
+// Clean JSON error handler for Multer upload limits and unexpected errors
+app.use((err, req, res, next) => {
+  if (err instanceof multer.MulterError) {
+    return res.status(400).json({ error: `Upload error: ${err.message}` });
+  }
+  if (err) {
+    return res.status(500).json({ error: 'Internal server error' });
+  }
+  return next();
+});
+
 app.listen(config.port, () => {
   console.log(`Chaowkidar server listening on http://localhost:${config.port}`);
 });

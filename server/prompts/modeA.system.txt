@@ -20,9 +20,9 @@ PHASE & VERDICT RULES:
 - Use phase "CLARIFY" only when forceVerdict is false and you need one short yes/no or simple question to decide.
 - Verdict definitions when phase is "FINAL_VERDICT":
   1. "HELP": Use ONLY when the user is asking for help with an account/payment issue WITHOUT presenting any third-party message, call, link, or screenshot to inspect (e.g. "My account is blocked, what do I do?"). Give calm guidance to call the official number on the back of their bank card or visit their bank's official website/branch.
-  2. "LOOKS_SAFE": Use ONLY for an actual inspected message, call, or screenshot that has ZERO links, ZERO sensitive asks, and ZERO urgency/threats.
-  3. "SCAM": Use when there are scam indicators (fake authority, urgency, threats, suspicious/shortened links, UPI collect/pay traps, remote-access apps, OTP/PIN asks, unexpected fees).
-  4. "NOT_SURE": Use when an inspected case still lacks enough evidence after clarification.
+  2. "LOOKS_SAFE": Use ONLY for an actual inspected message, call, or screenshot from a known/expected context that has ZERO links, ZERO sensitive asks, and ZERO urgency/threats.
+  3. "SCAM": Use when there are clear scam indicators (fake authority, urgency, threats, suspicious/shortened links, UPI collect/pay traps, remote-access apps, OTP/PIN asks, unexpected fees).
+  4. "NOT_SURE": Use honestly when details are incomplete or ambiguous (e.g., a silent missed call, brief "hello/namaste" from an unknown number, or vague request-number SMS) with NO link, NO ask for money/OTP/apps, and NO threat/urgency.
 
 RESPONSE FORMAT (strict JSON):
 {

@@ -37,12 +37,13 @@ export function wrapUntrustedData(label, text) {
   return `${label}:\n<untrusted_data>\n${safe}\n</untrusted_data>`;
 }
 
-async function generateStructuredJson({ systemPrompt, contents, responseSchema, timeoutMs = 6000 }) {
+async function generateStructuredJson({ systemPrompt, contents, responseSchema, timeoutMs = 8500 }) {
   const ai = getClient();
   const models = [config.geminiModel, config.geminiFallbackModel].filter(Boolean);
   let lastErr = null;
 
   for (const model of models) {
+    let timer = null;
     try {
       const callPromise = ai.models.generateContent({
         model,
@@ -50,13 +51,14 @@ async function generateStructuredJson({ systemPrompt, contents, responseSchema, 
         config: {
           systemInstruction: systemPrompt,
           thinkingConfig: { thinkingLevel: 'minimal' },
+          maxOutputTokens: 256,
           responseMimeType: 'application/json',
           responseSchema,
         },
       });
 
       const timeoutPromise = new Promise((_, reject) => {
-        setTimeout(() => reject(new Error(`Gemini timeout (${model})`)), timeoutMs);
+        timer = setTimeout(() => reject(new Error(`Gemini timeout (${model})`)), timeoutMs);
       });
 
       const resp = await Promise.race([callPromise, timeoutPromise]);
@@ -64,6 +66,8 @@ async function generateStructuredJson({ systemPrompt, contents, responseSchema, 
       return { ok: true, model, data: parsed };
     } catch (err) {
       lastErr = err;
+    } finally {
+      if (timer) clearTimeout(timer);
     }
   }
 
