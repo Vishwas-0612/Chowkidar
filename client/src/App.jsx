@@ -3,10 +3,12 @@ import strings from './i18n/strings.json';
 import StartGate from './components/StartGate.jsx';
 import { checkHealth, detectSupportedAudioMime, sendVoicePing } from './services/api.js';
 
+const sharedAudio = typeof Audio !== 'undefined' ? new Audio() : null;
+
 function playReplyAudio({ audioBase64, audioMimeType, spokenText, lang }) {
-  if (audioBase64) {
-    const audio = new Audio(`data:${audioMimeType || 'audio/mpeg'};base64,${audioBase64}`);
-    audio.play().catch(() => {});
+  if (audioBase64 && sharedAudio) {
+    sharedAudio.src = `data:${audioMimeType || 'audio/mpeg'};base64,${audioBase64}`;
+    sharedAudio.play().catch(() => {});
     return;
   }
   if (window.speechSynthesis && spokenText) {
@@ -43,6 +45,11 @@ export default function App() {
     }
 
     try {
+      // Prime sharedAudio inside the tap gesture so iOS Safari allows async playback after STT/TTS
+      if (sharedAudio) {
+        sharedAudio.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+        sharedAudio.play().catch(() => {});
+      }
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const mimeType = detectSupportedAudioMime();
       const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
