@@ -18,8 +18,16 @@ export function useAudioUnlock() {
         source.start(0);
       }
       if ('speechSynthesis' in window) {
+        if (window.speechSynthesis.speaking) {
+          window.speechSynthesis.cancel();
+        }
         window.speechSynthesis.getVoices();
       }
+      // Prime HTMLAudioElement for iOS Safari autoplay policy
+      const silentAudio = new Audio(
+        'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA',
+      );
+      silentAudio.play().catch(() => {});
     } catch {
       // Best-effort unlock on first user gesture
     }
