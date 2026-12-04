@@ -1,117 +1,174 @@
 {
   "en": {
-    "appName": "Chaowkidar",
-    "tapToStart": "Tap Here to Start",
-    "tapSubtitle": "Turns on voice assistance",
-    "chooseLanguage": "Choose Language",
-    "hindiLabel": "हिंदी (Hindi)",
+    "appName": "Chowkidar",
+    "tapToStart": "Tap to start",
+    "tapSubtitle": "Calm voice protection for calls & messages",
+    "chooseLanguage": "Choose your language",
+    "hindiLabel": "हिंदी",
     "englishLabel": "English",
+    "langConfirm": "English selected. How can I help you today?",
     "modeHeading": "How can I help you?",
-    "changeLanguage": "हिंदी / English",
+    "changeLanguage": "हिंदी",
     "back": "Back",
     "replay": "REPLAY",
-    "serverOnline": "Backend Connected",
-    "serverOffline": "Backend Offline",
-    "mockModeBadge": "Mock Mode",
+    "speakCardLabel": "Read this option aloud",
+    "helpButton": "Help",
+    "helpPanelTitle": "Official Scam Helplines",
+    "helpPanelBody": "If you are worried about a call or payment, hang up and use only these official services.",
+    "helplineLabel": "Call National Cyber Helpline: 1930",
+    "portalLabel": "Official portal: cybercrime.gov.in",
+    "helpClose": "Close",
+    "demoDataBadge": "Demo data",
+    "serverOnline": "Voice assistant ready",
+    "serverOffline": "Offline — check internet",
+    "offlineBanner": "No internet connection. Please check your data or Wi-Fi.",
+    "retryBtn": "Retry",
     "voicePingLabel": "Test Mic Ping",
     "voicePingRunning": "Listening... Say hello",
     "voicePingSuccess": "Heard",
     "voicePingError": "Mic check failed. Try again.",
-    "micTapToSpeak": "Tap to Speak",
-    "micListening": "Listening... Tap to Stop",
+    "micTapToSpeak": "Tap and speak",
+    "micListening": "Listening... Tap to stop",
     "micProcessing": "Checking...",
+    "micSpeaking": "Speaking...",
+    "micFallbackToggle": "Type or choose instead",
+    "micDeniedNotice": "Mic not available. Choose or type below.",
+    "textInputPlaceholder": "Type what happened...",
+    "sendText": "Send",
+    "yesLabel": "YES",
+    "noLabel": "NO",
     "needClientStt": "Could not hear clearly. Please tap the mic and speak again.",
     "skip": "Skip",
-    "tryAgain": "Check Another",
-    "startOver": "Start Over",
+    "tryAgain": "Ask about another message",
+    "startOver": "Practice another call",
     "modes": {
       "A": {
-        "title": "Is This a Scam?",
-        "subtitle": "Check a call, message, or screenshot"
+        "title": "Is this a scam?",
+        "subtitle": "Check a call, SMS, or screenshot"
       },
       "B": {
-        "title": "I've Just Been Scammed",
-        "subtitle": "Get urgent help & 1930 report summary"
+        "title": "I've just been scammed",
+        "subtitle": "Urgent steps & 1930 report card"
       },
       "C": {
-        "title": "Scam Drill",
-        "subtitle": "Practice handling fake calls safely"
+        "title": "Scam drill",
+        "subtitle": "Practice saying no safely"
       }
     },
     "modeA": {
-      "prompt": "Tell me about the call or message, or upload a screenshot.",
-      "uploadScreenshot": "Upload Screenshot",
+      "prompt": "Tell me about the call or message, or share a screenshot.",
+      "uploadScreenshot": "Share a screenshot",
       "screenshotSelected": "Screenshot ready",
       "clearScreenshot": "Remove",
       "imageTooLarge": "Image must be 5 MB or smaller.",
       "questionProgress": "Question",
       "of": "of",
-      "reasonLabel": "Why:",
-      "nextStepLabel": "What to do:",
+      "reasonLabel": "Why",
+      "nextStepLabel": "What to do now",
       "verdicts": {
-        "SCAM": "LIKELY SCAM",
+        "SCAM": "SCAM",
         "LOOKS_SAFE": "LOOKS SAFE",
-        "NOT_SURE": "NOT SURE — BE CAREFUL",
-        "HELP": "OFFICIAL BANK HELP"
+        "NOT_SURE": "NOT SURE",
+        "HELP": "HELP"
       }
     },
     "modeB": {
-      "call1930": "Call 1930 Now",
-      "slotProgress": "Step",
+      "stayCalmTitle": "Stay calm. Do these two things now",
+      "step1Title": "Call 1930 now",
+      "step1Desc": "National Cybercrime Helpline — free, 24x7",
+      "step2Title": "Call your bank",
+      "step2Desc": "Use the number on the back of your card",
+      "continueQuestions": "Prepare 1930 report summary",
+      "call1930": "Call 1930",
+      "slotProgress": "Question",
       "of": "of",
       "confirmPhoneTitle": "Is this the caller's number?",
       "confirmYes": "YES",
       "confirmReenter": "RE-ENTER",
       "summaryTitle": "1930 Report Summary",
-      "readAloud": "Read Aloud",
+      "readAloud": "Read aloud",
       "shareWhatsapp": "Share on WhatsApp",
-      "urgentPrompt": "Stay calm. Do not share any OTP or PIN. Tell me what happened."
+      "portalNote": "You can also file online at cybercrime.gov.in",
+      "urgentPrompt": "Stay calm. Do not share any OTP or PIN. Tell me what happened.",
+      "quickChoices": {
+        "channel": ["Phone call", "WhatsApp", "SMS"],
+        "paymentMode": ["UPI", "Card", "Bank transfer"],
+        "hasTxnRef": ["Yes, I have it", "No, I do not"]
+      }
     },
     "modeC": {
-      "practiceBanner": "Practice Drill",
-      "chooseScenario": "Choose a practice call:",
-      "turnLabel": "Turn",
+      "practiceBanner": "PRACTICE — this is not a real call",
+      "chooseScenario": "Choose a practice call",
+      "callerLabel": "Caller",
+      "turnLabel": "Step",
       "of": "of",
-      "debriefTitle": "Drill Complete",
-      "resistedLabel": "Good job refusing:",
-      "watchOutLabel": "Watch out for:",
+      "sayNoBtn": "Say no",
+      "hangUpBtn": "Hang up",
+      "debriefTitle": "Practice complete",
+      "resistedLabel": "What you got right",
+      "watchOutLabel": "What to do next time",
       "outcomes": {
-        "PASSED": "Well Done!",
-        "PASSED_WITH_CAUTION": "Good Finish — Stay Alert",
-        "NEEDS_PRACTICE": "Let's Practice Again"
+        "PASSED": "Well done — you stayed safe!",
+        "PASSED_WITH_CAUTION": "Good finish — stay alert",
+        "NEEDS_PRACTICE": "Good try — let's practice once more"
       },
       "scenarios": {
         "FAKE_KYC": "Bank KYC Block Call",
         "COURIER_CUSTOMS": "Fake Courier Parcel Fee",
         "DIGITAL_ARREST": "Fake Police Video Call"
+      },
+      "warningNextSteps": {
+        "FAKE_AUTHORITY": "Hang up and call the official number on your bank card or 1930.",
+        "URGENCY": "Real banks never force a 30-minute deadline on a phone call.",
+        "THREAT": "Police never arrest or question anyone over a video or phone call.",
+        "SECRECY": "Always tell a family member before taking any action.",
+        "STAY_ON_LINE": "Hang up anytime. Never stay on a call out of fear.",
+        "UNEXPECTED_FEE": "Never pay a fee to release a parcel you did not order."
       }
     }
   },
   "hi": {
     "appName": "चौकीदार",
     "tapToStart": "शुरू करने के लिए दबाएं",
-    "tapSubtitle": "आवाज़ सहायता चालू होगी",
-    "chooseLanguage": "भाषा चुनें",
-    "hindiLabel": "हिंदी (Hindi)",
+    "tapSubtitle": "कॉल और मैसेज के लिए शांत आवाज़ सुरक्षा",
+    "chooseLanguage": "अपनी भाषा चुनें",
+    "hindiLabel": "हिंदी",
     "englishLabel": "English",
+    "langConfirm": "हिंदी चुनी गई। मैं आपकी कैसे मदद करूँ?",
     "modeHeading": "मैं आपकी कैसे मदद करूँ?",
-    "changeLanguage": "हिंदी / English",
+    "changeLanguage": "English",
     "back": "वापस",
     "replay": "फिर सुनें",
-    "serverOnline": "सर्वर जुड़ा है",
-    "serverOffline": "सर्वर बंद है",
-    "mockModeBadge": "मॉक मोड",
+    "speakCardLabel": "इस विकल्प को सुनें",
+    "helpButton": "मदद",
+    "helpPanelTitle": "आधिकारिक हेल्पलाइन",
+    "helpPanelBody": "किसी कॉल या पैसे को लेकर चिंता हो तो फोन काटें और केवल इन्हीं आधिकारिक नंबरों का उपयोग करें।",
+    "helplineLabel": "राष्ट्रीय साइबर हेल्पलाइन: 1930 पर कॉल करें",
+    "portalLabel": "आधिकारिक वेबसाइट: cybercrime.gov.in",
+    "helpClose": "बंद करें",
+    "demoDataBadge": "डेमो डेटा",
+    "serverOnline": "आवाज़ सहायक तैयार है",
+    "serverOffline": "इंटरनेट बंद है",
+    "offlineBanner": "इंटरनेट नहीं जुड़ा है। कृपया डेटा या वाई-फाई जांचें।",
+    "retryBtn": "फिर कोशिश करें",
     "voicePingLabel": "माइक टेस्ट करें",
     "voicePingRunning": "सुन रहा हूँ... नमस्ते बोलें",
     "voicePingSuccess": "सुना गया",
     "voicePingError": "माइक जांच विफल। फिर से प्रयास करें।",
-    "micTapToSpeak": "बोलने के लिए दबाएं",
+    "micTapToSpeak": "दबाकर बोलें",
     "micListening": "सुन रहा हूँ... रोकने के लिए दबाएं",
     "micProcessing": "जांच हो रही है...",
+    "micSpeaking": "बोल रहा हूँ...",
+    "micFallbackToggle": "टाइप करें या चुनें",
+    "micDeniedNotice": "माइक उपलब्ध नहीं है। नीचे लिखें या चुनें।",
+    "textInputPlaceholder": "बताएं क्या हुआ...",
+    "sendText": "भेजें",
+    "yesLabel": "हाँ",
+    "noLabel": "नहीं",
     "needClientStt": "आवाज़ साफ नहीं सुनाई दी। कृपया माइक दबाकर फिर से बोलें।",
     "skip": "छोड़ें",
-    "tryAgain": "कुछ और जांचें",
-    "startOver": "फिर से शुरू करें",
+    "tryAgain": "दूसरा संदेश जांचें",
+    "startOver": "एक और अभ्यास करें",
     "modes": {
       "A": {
         "title": "क्या यह धोखाधड़ी है?",
@@ -119,59 +176,82 @@
       },
       "B": {
         "title": "मेरे साथ ठगी हो गई है",
-        "subtitle": "तुरंत मदद और 1930 रिपोर्ट सारांश"
+        "subtitle": "तुरंत कदम और 1930 रिपोर्ट कार्ड"
       },
       "C": {
         "title": "अभ्यास कॉल",
-        "subtitle": "नकली कॉल से बचने का अभ्यास करें"
+        "subtitle": "सुरक्षित तरीके से मना करना सीखें"
       }
     },
     "modeA": {
-      "prompt": "कॉल या मैसेज के बारे में बताएं, या स्क्रीनशॉट अपलोड करें।",
-      "uploadScreenshot": "स्क्रीनशॉट चुनें",
+      "prompt": "कॉल या मैसेज के बारे में बताएं, या स्क्रीनशॉट भेजें।",
+      "uploadScreenshot": "स्क्रीनशॉट भेजें",
       "screenshotSelected": "स्क्रीनशॉट तैयार है",
       "clearScreenshot": "हटाएं",
       "imageTooLarge": "स्क्रीनशॉट 5 MB से छोटा होना चाहिए।",
       "questionProgress": "सवाल",
       "of": "में से",
-      "reasonLabel": "कारण:",
-      "nextStepLabel": "अब क्या करें:",
+      "reasonLabel": "कारण",
+      "nextStepLabel": "अब क्या करें",
       "verdicts": {
-        "SCAM": "धोखाधड़ी की संभावना",
-        "LOOKS_SAFE": "सुरक्षित दिखता है",
-        "NOT_SURE": "पक्का नहीं — सावधान रहें",
-        "HELP": "आधिकारिक बैंक मदद"
+        "SCAM": "धोखाधड़ी",
+        "LOOKS_SAFE": "सुरक्षित",
+        "NOT_SURE": "पक्का नहीं",
+        "HELP": "मदद"
       }
     },
     "modeB": {
-      "call1930": "अभी 1930 पर कॉल करें",
-      "slotProgress": "कदम",
+      "stayCalmTitle": "शांत रहें। अभी ये दो काम करें",
+      "step1Title": "अभी 1930 पर कॉल करें",
+      "step1Desc": "राष्ट्रीय साइबर हेल्पलाइन — मुफ़्त, 24 घंटे",
+      "step2Title": "अपने बैंक को कॉल करें",
+      "step2Desc": "अपने बैंक कार्ड के पीछे दिए नंबर पर कॉल करें",
+      "continueQuestions": "1930 रिपोर्ट सारांश बनाएं",
+      "call1930": "1930 पर कॉल करें",
+      "slotProgress": "सवाल",
       "of": "में से",
-      "confirmPhoneTitle": "क्या यह ठग का नंबर है?",
+      "confirmPhoneTitle": "क्या यह कॉल करने वाले का नंबर है?",
       "confirmYes": "हाँ, सही है",
       "confirmReenter": "फिर से बताएं",
       "summaryTitle": "1930 रिपोर्ट सारांश",
       "readAloud": "सुनें",
       "shareWhatsapp": "WhatsApp पर भेजें",
-      "urgentPrompt": "शांत रहें। कोई ओटीपी या पिन न बताएं। बताएं क्या हुआ।"
+      "portalNote": "आप cybercrime.gov.in पर भी ऑनलाइन शिकायत कर सकते हैं",
+      "urgentPrompt": "शांत रहें। कोई ओटीपी या पिन न बताएं। बताएं क्या हुआ।",
+      "quickChoices": {
+        "channel": ["फोन कॉल", "WhatsApp", "SMS मैसेज"],
+        "paymentMode": ["UPI", "कार्ड", "बैंक ट्रांसफर"],
+        "hasTxnRef": ["हाँ, मेरे पास है", "नहीं, मेरे पास नहीं है"]
+      }
     },
     "modeC": {
-      "practiceBanner": "अभ्यास कॉल",
-      "chooseScenario": "अभ्यास के लिए कॉल चुनें:",
-      "turnLabel": "राउंड",
+      "practiceBanner": "अभ्यास — यह असली कॉल नहीं है",
+      "chooseScenario": "अभ्यास के लिए कॉल चुनें",
+      "callerLabel": "कॉल करने वाला",
+      "turnLabel": "कदम",
       "of": "में से",
+      "sayNoBtn": "मना करें",
+      "hangUpBtn": "फोन काटें",
       "debriefTitle": "अभ्यास पूरा हुआ",
-      "resistedLabel": "आपने सही मना किया:",
-      "watchOutLabel": "इस बात से सावधान रहें:",
+      "resistedLabel": "आपने क्या सही किया",
+      "watchOutLabel": "अगली बार क्या करें",
       "outcomes": {
-        "PASSED": "बहुत बढ़िया!",
+        "PASSED": "बहुत बढ़िया — आप सुरक्षित रहे!",
         "PASSED_WITH_CAUTION": "अच्छा अंत — पर सावधान रहें",
-        "NEEDS_PRACTICE": "एक बार और अभ्यास करें"
+        "NEEDS_PRACTICE": "अच्छा प्रयास — एक बार और अभ्यास करें"
       },
       "scenarios": {
         "FAKE_KYC": "बैंक केवाईसी कॉल",
         "COURIER_CUSTOMS": "नकली कूरियर पार्सल कॉल",
         "DIGITAL_ARREST": "नकली पुलिस डिजिटल अरेस्ट"
+      },
+      "warningNextSteps": {
+        "FAKE_AUTHORITY": "फोन काटें और अपने बैंक कार्ड के पीछे दिए नंबर या 1930 पर कॉल करें।",
+        "URGENCY": "असली बैंक कभी फोन पर 30 मिनट की जल्दबाज़ी नहीं करते।",
+        "THREAT": "पुलिस कभी वीडियो या फोन कॉल पर गिरफ्तारी नहीं करती।",
+        "SECRECY": "कोई भी कदम उठाने से पहले परिवार के किसी सदस्य को ज़रूर बताएं।",
+        "STAY_ON_LINE": "डर के कारण कॉल पर न रुकें — कभी भी फोन काट दें।",
+        "UNEXPECTED_FEE": "जिस पार्सल का ऑर्डर आपने नहीं दिया, उसके लिए कभी पैसे न दें।"
       }
     }
   }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import strings from './i18n/strings.json';
 import { checkHealth } from './services/api.js';
 import { useAudioUnlock } from './hooks/useAudioUnlock.js';
@@ -10,28 +10,64 @@ import ModeAScreen from './components/ModeAScreen.jsx';
 import ModeBScreen from './components/ModeBScreen.jsx';
 import ModeCScreen from './components/ModeCScreen.jsx';
 
+const LANG_STORAGE_KEY = 'chaowkidar_lang';
+
 export default function App() {
   const { audioUnlocked, unlockAudio } = useAudioUnlock();
   const audioPlayer = useAudioPlayer();
 
-  const [lang, setLang] = useState(null);
+  const [lang, setLang] = useState(() => {
+    try {
+      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      return saved === 'hi' || saved === 'en' ? saved : null;
+    } catch {
+      return null;
+    }
+  });
   const [activeMode, setActiveMode] = useState(null);
   const [serverOk, setServerOk] = useState(null);
 
   const t = strings[lang || 'en'];
 
   useEffect(() => {
+    document.documentElement.lang = lang || 'en';
+  }, [lang]);
+
+  const fetchHealth = useCallback(() => {
+    setServerOk(null);
     checkHealth()
       .then((data) => setServerOk(Boolean(data?.ok)))
       .catch(() => setServerOk(false));
   }, []);
+
+  useEffect(() => {
+    fetchHealth();
+  }, [fetchHealth]);
+
+  function selectLanguage(code) {
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, code);
+    } catch {
+      // ignore storage errors
+    }
+    setLang(code);
+  }
+
+  function toggleLanguage() {
+    selectLanguage(lang === 'en' ? 'hi' : 'en');
+  }
 
   if (!audioUnlocked) {
     return <StartGate onStart={unlockAudio} />;
   }
 
   if (!lang) {
-    return <LanguagePicker onSelectLang={setLang} />;
+    return (
+      <LanguagePicker
+        onSelectLang={selectLanguage}
+        onSpeak={(text, code) => audioPlayer.speakFallback(text, code)}
+      />
+    );
   }
 
   function handleSelectMode(mode) {
@@ -47,6 +83,7 @@ export default function App() {
         lang={lang}
         t={t}
         onBack={() => setActiveMode(null)}
+        onToggleLang={toggleLanguage}
         audioPlayer={audioPlayer}
       />
     );
@@ -58,6 +95,7 @@ export default function App() {
         lang={lang}
         t={t}
         onBack={() => setActiveMode(null)}
+        onToggleLang={toggleLanguage}
         audioPlayer={audioPlayer}
       />
     );
@@ -69,6 +107,7 @@ export default function App() {
         lang={lang}
         t={t}
         onBack={() => setActiveMode(null)}
+        onToggleLang={toggleLanguage}
         audioPlayer={audioPlayer}
       />
     );
@@ -79,7 +118,8 @@ export default function App() {
       lang={lang}
       t={t}
       serverOk={serverOk}
-      onToggleLang={() => setLang(lang === 'en' ? 'hi' : 'en')}
+      onRetryHealth={fetchHealth}
+      onToggleLang={toggleLanguage}
       onSelectMode={handleSelectMode}
       audioPlayer={audioPlayer}
     />
