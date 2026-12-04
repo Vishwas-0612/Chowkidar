@@ -1,13 +1,17 @@
+import { Camera, RefreshCw, X } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { sendModeATurn } from '../services/api.js';
 import { useVoiceRecorder } from '../hooks/useVoiceRecorder.js';
-import MicButton from './MicButton.jsx';
-import ReplayBar from './ReplayBar.jsx';
-import VerdictBanner from './VerdictBanner.jsx';
+import AppHeader from './ui/AppHeader.jsx';
+import Badge from './ui/Badge.jsx';
+import BigButton from './ui/BigButton.jsx';
+import Card from './ui/Card.jsx';
+import MicButton from './ui/MicButton.jsx';
+import VerdictBanner from './ui/VerdictBanner.jsx';
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
-export default function ModeAScreen({ lang, t, onBack, audioPlayer }) {
+export default function ModeAScreen({ lang, t, onBack, onToggleLang, audioPlayer }) {
   const [sessionId, setSessionId] = useState(null);
   const [turnState, setTurnState] = useState(null);
   const [selectedImage, setSelectedImage] = useState(null);
@@ -86,68 +90,67 @@ export default function ModeAScreen({ lang, t, onBack, audioPlayer }) {
   const isFinal = turnState?.phase === 'FINAL_VERDICT';
 
   return (
-    <main className="min-h-screen flex flex-col justify-between p-6 bg-slate-950 text-white max-w-lg mx-auto gap-5">
-      <header className="flex items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={() => {
-            audioPlayer.stop();
-            onBack();
-          }}
-          className="min-h-[56px] px-5 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold text-xl"
-        >
-          ← {t.back}
-        </button>
-        {turnState?.phase === 'CLARIFY' && (
-          <span className="px-4 py-2 rounded-full bg-amber-400 text-slate-950 font-bold text-base">
-            {t.modeA.questionProgress} {turnState.turnCount} {t.modeA.of} {turnState.maxClarifyingQuestions}
-          </span>
-        )}
-      </header>
+    <div className="safe-area-page flex flex-col bg-bg text-ink">
+      <AppHeader
+        lang={lang}
+        t={t}
+        showBack
+        onBack={() => {
+          audioPlayer.stop();
+          onBack();
+        }}
+        onToggleLang={onToggleLang}
+      />
 
-      <section className="flex flex-col items-center gap-5 my-auto">
-        <h2 className="text-3xl font-extrabold text-center">{t.modes.A.title}</h2>
-
-        {!turnState && (
-          <p className="text-xl text-slate-300 text-center leading-relaxed">{t.modeA.prompt}</p>
-        )}
-
-        {turnState?.userTranscript && (
-          <div className="w-full rounded-xl bg-slate-900 border border-slate-800 p-4 text-lg text-slate-300">
-            “{turnState.userTranscript}”
+      <main className="w-full max-w-app mx-auto flex-1 flex flex-col justify-between gap-5 py-5">
+        <div className="flex flex-col gap-4">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-3xl font-extrabold text-ink">{t.modes.A.title}</h2>
+            {turnState?.phase === 'CLARIFY' && (
+              <Badge variant="primary">
+                {t.modeA.questionProgress} {turnState.turnCount} {t.modeA.of} {turnState.maxClarifyingQuestions}
+              </Badge>
+            )}
           </div>
-        )}
 
-        {turnState?.phase === 'CLARIFY' && (
-          <div className="w-full rounded-2xl bg-slate-800 border border-amber-400/50 p-5 text-xl font-semibold text-white leading-relaxed">
-            {turnState.spokenText}
-          </div>
-        )}
+          {!turnState && (
+            <Card>
+              <p className="text-xl text-ink leading-relaxed">{t.modeA.prompt}</p>
+            </Card>
+          )}
 
-        {isFinal && (
-          <VerdictBanner
-            verdict={turnState.verdict}
-            reason={turnState.reason}
-            nextStep={turnState.nextStep}
-            labels={t.modeA}
-          />
-        )}
+          {turnState?.userTranscript && (
+            <Card className="bg-surface-alt">
+              <p className="text-xl text-ink italic">“{turnState.userTranscript}”</p>
+            </Card>
+          )}
 
-        {errorMsg && (
-          <p className="text-lg text-rose-400 font-semibold text-center">{errorMsg}</p>
-        )}
+          {turnState?.phase === 'CLARIFY' && (
+            <Card className="border-primary/40 bg-primary-soft">
+              <p className="text-2xl font-bold text-ink leading-snug">{turnState.spokenText}</p>
+            </Card>
+          )}
+
+          {isFinal && (
+            <VerdictBanner
+              verdict={turnState.verdict}
+              reason={turnState.reason}
+              nextStep={turnState.nextStep}
+              labels={t.modeA}
+            />
+          )}
+
+          {errorMsg && (
+            <Card className="bg-scam-bg border-scam">
+              <p role="alert" className="text-xl font-bold text-scam text-center">
+                {errorMsg}
+              </p>
+            </Card>
+          )}
+        </div>
 
         {!isFinal ? (
-          <div className="flex flex-col items-center gap-5 w-full">
-            <MicButton
-              isRecording={recorder.isRecording}
-              isProcessing={isProcessing}
-              onClick={handleMicToggle}
-              tapLabel={t.micTapToSpeak}
-              listeningLabel={t.micListening}
-              processingLabel={t.micProcessing}
-            />
-
+          <div className="flex flex-col gap-4 mt-auto">
             <div className="w-full flex flex-col gap-3">
               <input
                 ref={fileInputRef}
@@ -159,58 +162,70 @@ export default function ModeAScreen({ lang, t, onBack, audioPlayer }) {
               />
               <label
                 htmlFor="mode-a-screenshot"
-                className="w-full min-h-[56px] rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xl px-5 py-3 flex items-center justify-center gap-3 cursor-pointer"
+                className="w-full min-h-[56px] rounded-lg bg-surface hover:bg-surface-alt border-2 border-border text-ink font-bold text-xl px-5 py-3 flex items-center justify-center gap-3 cursor-pointer shadow-sm"
               >
-                <span aria-hidden="true">🖼️</span>
+                <Camera className="w-6 h-6 text-primary" aria-hidden="true" />
                 <span>{t.modeA.uploadScreenshot}</span>
               </label>
 
               {selectedImage && (
-                <div className="flex items-center justify-between gap-3 bg-slate-900 border border-emerald-500/50 rounded-xl p-3">
-                  <span className="text-base text-emerald-300 truncate">
-                    ✓ {t.modeA.screenshotSelected}: {selectedImage.name}
+                <Card className="border-safe bg-safe-bg flex items-center justify-between gap-3 py-3">
+                  <span className="text-lg font-bold text-safe truncate">
+                    {t.modeA.screenshotSelected}: {selectedImage.name}
                   </span>
                   <button
                     type="button"
+                    aria-label={t.modeA.clearScreenshot}
                     onClick={() => {
                       setSelectedImage(null);
                       if (fileInputRef.current) fileInputRef.current.value = '';
                     }}
-                    className="min-h-[56px] px-4 rounded-lg bg-slate-800 hover:bg-slate-700 text-base font-bold"
+                    className="min-w-[56px] min-h-[56px] rounded-md bg-surface border-2 border-border flex items-center justify-center text-ink shrink-0"
                   >
-                    {t.modeA.clearScreenshot}
+                    <X className="w-6 h-6" aria-hidden="true" />
                   </button>
-                </div>
+                </Card>
               )}
 
               {selectedImage && !recorder.isRecording && (
-                <button
-                  type="button"
+                <BigButton
+                  variant="primary"
                   disabled={isProcessing}
                   onClick={() => submitTurn({ imageFile: selectedImage })}
-                  className="w-full min-h-[56px] rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xl"
                 >
                   {t.modes.A.title}
-                </button>
+                </BigButton>
               )}
             </div>
+
+            <MicButton
+              isRecording={recorder.isRecording}
+              isProcessing={isProcessing}
+              isSpeaking={audioPlayer.isPlaying}
+              micSupported={recorder.isSupported}
+              micError={recorder.error}
+              onMicClick={handleMicToggle}
+              onReplay={audioPlayer.replay}
+              hasReplay={audioPlayer.hasReplay}
+              showYesNo={turnState?.phase === 'CLARIFY'}
+              onSendText={(text) =>
+                submitTurn({ transcriptFallback: text, imageFile: selectedImage })
+              }
+              t={t}
+            />
           </div>
         ) : (
-          <button
-            type="button"
-            onClick={handleReset}
-            className="w-full min-h-[56px] rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xl px-6 py-3"
-          >
-            {t.tryAgain}
-          </button>
+          <div className="flex flex-col gap-3 mt-auto">
+            <BigButton variant="secondary" onClick={audioPlayer.replay} disabled={!audioPlayer.hasReplay}>
+              {t.replay}
+            </BigButton>
+            <BigButton variant="primary" onClick={handleReset}>
+              <RefreshCw className="w-5 h-5" aria-hidden="true" />
+              <span>{t.tryAgain}</span>
+            </BigButton>
+          </div>
         )}
-      </section>
-
-      <ReplayBar
-        label={t.replay}
-        onReplay={audioPlayer.replay}
-        disabled={!audioPlayer.hasReplay}
-      />
-    </main>
+      </main>
+    </div>
   );
 }

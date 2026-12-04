@@ -1,14 +1,13 @@
 const CACHE_NAME = 'chaowkidar-shell-v2';
 const PRECACHE_MEDIA = [
+  '/',
   '/manifest.webmanifest',
   '/audio/en/partB_urgent.mp3',
   '/audio/hi/partB_urgent.mp3',
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_MEDIA).catch(() => {})),
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_MEDIA).catch(() => {})));
   self.skipWaiting();
 });
 

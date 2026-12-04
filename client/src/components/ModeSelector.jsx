@@ -1,21 +1,30 @@
+import { AlertTriangle, PhoneCall, RefreshCw, Shield, Target, WifiOff } from 'lucide-react';
 import { useState } from 'react';
-import { USE_MOCK, sendVoicePing } from '../services/api.js';
+import { sendVoicePing } from '../services/api.js';
 import { useVoiceRecorder } from '../hooks/useVoiceRecorder.js';
+import AppHeader from './ui/AppHeader.jsx';
+import BigButton from './ui/BigButton.jsx';
+import Card from './ui/Card.jsx';
+import ModeCard from './ui/ModeCard.jsx';
 
 export default function ModeSelector({
   lang,
   t,
   serverOk,
+  onRetryHealth,
   onToggleLang,
   onSelectMode,
   audioPlayer,
 }) {
   const [pingStatus, setPingStatus] = useState(null);
   const recorder = useVoiceRecorder({ lang });
+  const isDebug =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('debug') === '1';
 
   async function handleVoicePing() {
     if (recorder.isRecording) {
-      setPingStatus('processing');
+      setPingStatus(t.micProcessing);
       try {
         const { blob, mimeType, transcriptFallback } = await recorder.stopRecording();
         const res = await sendVoicePing({
@@ -39,94 +48,87 @@ export default function ModeSelector({
     }
 
     const started = await recorder.startRecording();
-    if (started) {
-      setPingStatus(t.voicePingRunning);
-    } else {
-      setPingStatus(t.voicePingError);
-    }
+    setPingStatus(started ? t.voicePingRunning : t.voicePingError);
   }
 
   return (
-    <main className="min-h-screen flex flex-col p-6 bg-slate-950 text-white max-w-lg mx-auto gap-6">
-      <header className="flex items-center justify-between gap-3">
-        <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-extrabold">{t.appName}</h1>
-            {USE_MOCK && (
-              <span className="px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-xs font-extrabold">
-                {t.mockModeBadge}
-              </span>
+    <div className="safe-area-page flex flex-col bg-bg text-ink">
+      <AppHeader
+        lang={lang}
+        t={t}
+        showBack={false}
+        onToggleLang={onToggleLang}
+      />
+
+      <main className="w-full max-w-app mx-auto flex-1 flex flex-col gap-5 py-5">
+        {serverOk === false && (
+          <Card className="bg-unsure-bg border-unsure-ink flex flex-col gap-3">
+            <div className="flex items-center gap-3 text-unsure-ink">
+              <WifiOff className="w-7 h-7 shrink-0" aria-hidden="true" />
+              <p className="text-xl font-bold">{t.offlineBanner}</p>
+            </div>
+            <BigButton variant="secondary" onClick={onRetryHealth}>
+              <RefreshCw className="w-5 h-5" aria-hidden="true" />
+              <span>{t.retryBtn}</span>
+            </BigButton>
+          </Card>
+        )}
+
+        <h2 className="text-3xl font-extrabold text-ink">{t.modeHeading}</h2>
+
+        <div className="flex flex-col gap-4">
+          <ModeCard
+            modeKey="A"
+            icon={Shield}
+            title={t.modes.A.title}
+            subtitle={t.modes.A.subtitle}
+            speakLabel={t.speakCardLabel}
+            onSelect={() => onSelectMode('A')}
+            onSpeak={() =>
+              audioPlayer.speakFallback(`${t.modes.A.title}. ${t.modes.A.subtitle}`, lang)
+            }
+          />
+
+          <ModeCard
+            modeKey="B"
+            icon={PhoneCall}
+            title={t.modes.B.title}
+            subtitle={t.modes.B.subtitle}
+            speakLabel={t.speakCardLabel}
+            onSelect={() => onSelectMode('B')}
+            onSpeak={() =>
+              audioPlayer.speakFallback(`${t.modes.B.title}. ${t.modes.B.subtitle}`, lang)
+            }
+          />
+
+          <ModeCard
+            modeKey="C"
+            icon={Target}
+            title={t.modes.C.title}
+            subtitle={t.modes.C.subtitle}
+            speakLabel={t.speakCardLabel}
+            onSelect={() => onSelectMode('C')}
+            onSpeak={() =>
+              audioPlayer.speakFallback(`${t.modes.C.title}. ${t.modes.C.subtitle}`, lang)
+            }
+          />
+        </div>
+
+        {isDebug && (
+          <div className="mt-auto pt-4 border-t-2 border-border flex flex-col gap-2">
+            <BigButton
+              variant={recorder.isRecording ? 'danger' : 'secondary'}
+              onClick={handleVoicePing}
+            >
+              <AlertTriangle className="w-5 h-5" aria-hidden="true" />
+              <span>{recorder.isRecording ? t.micListening : t.voicePingLabel}</span>
+            </BigButton>
+            {pingStatus && (
+              <p className="text-lg text-ink-muted text-center font-semibold">{pingStatus}</p>
             )}
           </div>
-          <p className="text-base text-slate-300">
-            {serverOk === null ? '...' : serverOk ? `● ${t.serverOnline}` : `● ${t.serverOffline}`}
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={onToggleLang}
-          className="min-h-[56px] px-4 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold text-base"
-        >
-          {t.changeLanguage}
-        </button>
-      </header>
-
-      <h2 className="text-2xl font-bold">{t.modeHeading}</h2>
-
-      <div className="flex flex-col gap-5">
-        <button
-          type="button"
-          onClick={() => onSelectMode('A')}
-          className="w-full min-h-[112px] rounded-2xl bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-slate-950 p-5 text-left shadow-lg flex items-center gap-4 transition"
-        >
-          <span className="text-4xl" aria-hidden="true">🛡️</span>
-          <span>
-            <span className="block text-2xl font-extrabold">{t.modes.A.title}</span>
-            <span className="block text-lg font-medium">{t.modes.A.subtitle}</span>
-          </span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onSelectMode('B')}
-          className="w-full min-h-[112px] rounded-2xl bg-rose-500 hover:bg-rose-400 active:scale-[0.99] text-white p-5 text-left shadow-lg flex items-center gap-4 transition"
-        >
-          <span className="text-4xl" aria-hidden="true">🚨</span>
-          <span>
-            <span className="block text-2xl font-extrabold">{t.modes.B.title}</span>
-            <span className="block text-lg font-medium">{t.modes.B.subtitle}</span>
-          </span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onSelectMode('C')}
-          className="w-full min-h-[112px] rounded-2xl bg-sky-400 hover:bg-sky-300 active:scale-[0.99] text-slate-950 p-5 text-left shadow-lg flex items-center gap-4 transition"
-        >
-          <span className="text-4xl" aria-hidden="true">🎧</span>
-          <span>
-            <span className="block text-2xl font-extrabold">{t.modes.C.title}</span>
-            <span className="block text-lg font-medium">{t.modes.C.subtitle}</span>
-          </span>
-        </button>
-      </div>
-
-      <div className="mt-auto pt-4 border-t border-slate-800 flex flex-col gap-2">
-        <button
-          type="button"
-          onClick={handleVoicePing}
-          className={`w-full min-h-[56px] rounded-xl font-bold text-lg px-4 py-3 transition ${
-            recorder.isRecording
-              ? 'bg-rose-500 text-white animate-pulse'
-              : 'bg-slate-800 hover:bg-slate-700 text-slate-200'
-          }`}
-        >
-          🎤 {recorder.isRecording ? t.micListening : t.voicePingLabel}
-        </button>
-        {pingStatus && (
-          <p className="text-base text-slate-300 text-center">{pingStatus}</p>
         )}
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }

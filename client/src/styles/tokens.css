@@ -1,0 +1,92 @@
+:root {
+  /* Warm, calm off-white daylight palette */
+  --color-bg: #FAF7F2;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F2EDE4;
+  --color-border: #D6CFC2;
+
+  /* Ink */
+  --color-text: #1A1E26;
+  --color-text-muted: #4A5160;
+
+  /* Primary trustworthy blue */
+  --color-primary: #0F4C81;
+  --color-primary-hover: #0B3A63;
+  --color-primary-soft: #E6F0FA;
+  --color-primary-text: #FFFFFF;
+
+  /* Mode B urgent-but-calm red-orange */
+  --color-urgent: #B83B1D;
+  --color-urgent-soft: #FDF0EC;
+  --color-urgent-border: #C94A29;
+
+  /* Mode C practice purple-teal */
+  --color-practice: #4C3B8B;
+  --color-practice-soft: #EFEBF9;
+
+  /* Verdict colours (AA+ 4.5:1 text, 3:1 UI) */
+  --color-scam: #B3261E;
+  --color-scam-bg: #FDECEA;
+
+  --color-unsure-text: #8A5A00;
+  --color-unsure-bg: #FFE9B3;
+  --color-unsure-border: #B87B00;
+
+  --color-safe: #1B6E3A;
+  --color-safe-bg: #E6F4EA;
+
+  --color-help: #0E5A6F;
+  --color-help-bg: #E4F3F7;
+
+  /* WhatsApp green */
+  --color-whatsapp: #146C3B;
+
+  /* Focus ring */
+  --color-focus: #0F4C81;
+
+  /* Radii & Spacing */
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --space-unit: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #12161F;
+    --color-surface: #1B2230;
+    --color-surface-alt: #242C3D;
+    --color-border: #3B465E;
+
+    --color-text: #F8FAFC;
+    --color-text-muted: #CBD5E1;
+
+    --color-primary: #5BA4E6;
+    --color-primary-hover: #7AB8F0;
+    --color-primary-soft: #172B42;
+    --color-primary-text: #0B1320;
+
+    --color-urgent: #F27D63;
+    --color-urgent-soft: #2E1A16;
+    --color-urgent-border: #F27D63;
+
+    --color-practice: #B4A5F5;
+    --color-practice-soft: #251F3D;
+
+    --color-scam: #F28B82;
+    --color-scam-bg: #361918;
+
+    --color-unsure-text: #FFE9B3;
+    --color-unsure-bg: #4A3300;
+    --color-unsure-border: #F5B841;
+
+    --color-safe: #6DD58C;
+    --color-safe-bg: #122E1C;
+
+    --color-help: #67D4EB;
+    --color-help-bg: #112A33;
+
+    --color-whatsapp: #25A25A;
+    --color-focus: #7AB8F0;
+  }
+}
